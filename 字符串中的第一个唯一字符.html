@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- 
+        哈希表，用map遍历，储存出现的次数，记录下来
+        再遍历一次，如果出现次数===1，返回下标，否则返回-1 -->
+</body>
+<script>
+    function firstUniqChar(s){
+        const map=new Map()
+
+        for(let ch of s){
+            map.set(ch,(map.get(ch)||0)+1)
+        }
+
+        for(let i=0;i<s.length;i++){
+            if(map.get(s[i])===1){
+                return i
+            }
+        }
+        return -1
+    }
+
+    const res=firstUniqChar('loveleetcode')
+    console.log(res);
+    
+</script>
+</html>

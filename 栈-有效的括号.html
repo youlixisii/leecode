@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+// 给定一个只包括 '('，')'，'{'，'}'，'['，']' 的字符串s ，判断字符串是否有效。
+// 有效字符串需满足：
+// 左括号必须用相同类型的右括号闭合。
+// 左括号必须以正确的顺序闭合。
+// 每个右括号都有一个对应的相同类型的左括号。
+        function isValid(s){
+            const stack=[]; //本质是一个数组，但是数组可以进行push 和pop操作
+
+            //本质是一个对象，但是对象可以通过键去找值，map[]是完全可以的
+            //键是右括号，值是左括号
+            const map={ 
+                ')':'(',
+                ']':'[',
+                '}':'{'
+            };
+
+            //遍历s里面的东西
+            for(let char of s){
+                //如果是左括号
+                if(char==='('||char==='['||char==='{'){
+                    stack.push(char); //入栈
+                }
+                //如果是右括号，则弹出栈来根据map里记录的配对
+                else{
+                    const top=stack.pop(); //出栈
+                    if(top!==map[char]){ //配对
+                        return false;
+                    }
+                }
+            }
+            return stack.length===0; //这东西是一个布尔值，栈空表示所有符号匹配
+        }
+    </script>
+</body>
+</html>

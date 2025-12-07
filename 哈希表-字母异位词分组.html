@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+// 给你一个字符串数组，请你将 字母异位词 组合在一起。可以按任意顺序返回结果列表。
+// 输入: strs = ["eat", "tea", "tan", "ate", "nat", "bat"]
+// 输出: [["bat"],["nat","tan"],["ate","eat","tea"]]
+
+// 解释：
+// 在 strs 中没有字符串可以通过重新排列来形成 "bat"
+// 字符串 "nat" 和 "tan" 是字母异位词，因为它们可以重新排列以形成彼此
+// 字符串 "ate" ，"eat" 和 "tea" 是字母异位词，因为它们可以重新排列以形成彼此
+
+        function groupAnagrams(strs){
+            const map=new Map();
+            for(let str of strs){
+                const chars=str.split(''); //把字符串分开成字符数组
+                const sorted=chars.sort(); //按字母表排序，如果三个字母组成相同，那么排序完应该是一样的
+                const key=sorted.join(''); //再拼成字符串
+
+                //连在一起
+                //const key=str.split('').sort().join('');
+
+                // 判断map里是否有这个key，如果没有则执行
+                // 意思是排完序如果是一样的话，就加到一个key里面的value
+                if(!map.has(key)){
+                    map.set(key,[]); //给该key添加一个value，是一个空数组
+                }
+                const group=map.get(key); //拿出该key对应的【数组】
+                group.push(str) //往数组里面加当前遍历到的字符串
+            }
+            // 把map里面的values全部转化为数组，变成了一个多维数组
+            // map.values()返回的是一个迭代器，不是真正的数组，注意不要写错value
+            const result=[...map.values()];
+            //也可以Array.from(map.values())
+            return result;
+        }
+    </script>
+</body>
+</html>

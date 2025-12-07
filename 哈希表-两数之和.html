@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- 给定一个整数数组 nums 和一个整数目标值 target，
+     请你在该数组中找出 和为目标值 target  的那 两个 整数，并返回它们的数组下标。 -->
+    <script>
+        function twoSum(nums,target){
+            // 创建了一个空对象，哈希表，存储访问过的数据
+            // key是数字本身,value是对应的下标
+            const map={}
+
+            // 开始循环遍历数组
+            for(let i=0;i<nums.length;i++){
+                const curr=nums[i] //当前数值
+                const complement=target-curr;  //计算还差多少可以相加为target
+
+                // 如果目标下标可以在哈希表中找到则执行
+                if(map[complement]!==undefined){
+                    return[map[complement],i] //返回一个键值对,两个下标
+                }
+                map[curr]=i; //如果没有,则把当前键值对添加到哈希表中
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- 
+    假设你正在爬楼梯。需要 n 阶你才能到达楼顶。
+每次你可以爬 1 或 2 个台阶。你有多少种不同的方法可以爬到楼顶呢？
+斐波那契数列、
+到最后一个n级台阶，只有在n-1处爬一级，或n-2处爬两级上来
+所以f(n)=f(n-1)+f(n-2)
+以此类推递归。最后边界条件是f(0)=1  f(1)=1
+     -->
+    <script>
+        // // 递归方法
+        // function climb(n){
+        //     //终止条件
+        //     if(n===0 || n===1) return 1;
+
+        //     return climb(n-1)+climb(n-2)
+        // }
+
+        // 动态优化
+        // 把大问题拆成小问题，从最小问题开始，逐步推导出大问题的答案。核心：记住已经算过的结果，不用重复计算。
+        function climb(n){
+            if (n===0||n===1) return 1;
+
+            let a=1;//f(0)的方法数为1
+            let b=1;//f(1)
+            let curr=0;
+            for(let i=2;i<=n;i++){ //注意这里要i可以=n
+                curr=a+b; //递推公式
+                a=b;
+                b=curr;
+            }
+            return curr;
+        }
+    </script>
+</head>
+<body>
+    
+</body>
+</html>

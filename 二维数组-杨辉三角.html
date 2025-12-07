@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // 给定一个非负整数 numRows，生成「杨辉三角」的前 numRows 行
+
+        function generate(numRows){
+            const res=[]; //空数组，存全部的结果
+
+            //是一个二维数组
+            for(let i=0;i<numRows;i++){
+                // 注意数组的长度比下标多1，需要注意
+                const row=new Array(i+1).fill(1);  //存本行，初始化为1
+
+                for(let j=0;j<=i;j++){
+
+                    //j既不等于0也不等于i时
+                    if(j!==0&&j!==i){
+                        //注意是在res里调取，直接该当前行的数组
+                        row[j]=res[i-1][j-1]+res[i-1][j];
+                    }
+                }
+                //每生成一行，把当前行存进res里
+                // 注意轮完一轮j就生成了一行
+                res.push(row);
+            }
+            return res; //千万不要忘记最后返回一个res
+            
+        }
+    </script>
+</body>
+</html>

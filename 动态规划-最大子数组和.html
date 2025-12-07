@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // 给你一个整数数组nums，请你找出一个具有最大和的连续子数组（子数组最少包含一个元素），返回其最大和
+        // 子数组是数组中的一个连续部分
+
+        function maxSubArray(nums){
+            // 数组长度为0时返回0
+            if(nums.length===0) return 0;
+
+            // 存储当前数组最大和，初始化为第一个元素
+            let currSum=nums[0];
+            //全局最大和，最后比较完后返回全局最大和，初始化也是第一个元素
+            let maxSum=nums[0];
+
+            // 从第二个元素开始遍历
+            for(let i=1;i<nums.length;i++){
+                const num=nums[i]; //当前元素值
+
+                // 是加到之前去，还是自己一个人就更大？
+                currSum=Math.max(num,currSum+num);
+                //更新全局最大值
+                maxSum=Math.max(currSum,maxSum);
+            }
+            return maxSum;
+        }
+    </script>
+</body>
+</html>
